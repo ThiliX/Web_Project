@@ -1,0 +1,107 @@
+.highlight-card {
+  border: 2px solid rgba(137, 137, 242, 0.4);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15); /* Slightly increased opacity */
+  backdrop-filter: blur(12px); /* Increased from 4px to 12px */
+  -webkit-backdrop-filter: blur(12px); /* for Safari support */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  padding: 15px;
+  cursor: pointer;
+}
+
+
+.highlight-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-color: rgba(93, 93, 252, 0.6);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transform: translateY(-3px) scale(1.0003);
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  filter: brightness(50%) blur(2px); /* <- Change brightness here */
+  z-index: -1;
+}
+
+body {
+  background-image: url('images/bg.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+  z-index: 0;
+}
+
+.fh{
+	text-align: center;
+	color: white;
+	text-decoration: underline;
+	
+}
+.fhp{
+	text-align: left;
+	font-weight: bold;
+	font-size: 12px;
+	font-family: Arial, sans-serif;
+}
+
+.dt{
+	color: white;
+	border: 4px solid rgba(255, 255, 255, 0.4);
+  	background: rgba(10, 100, 235, 0.55); /* Slightly increased opacity */
+  	backdrop-filter: blur(12px); /* Increased from 4px to 12px */
+  	-webkit-backdrop-filter: blur(12px); /* for Safari support */
+  	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  	padding: 15px;
+}
+
+.ft{
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: white;
+  text-align: right;
+  font-size: 14px;
+}
+
+.item-card{
+	color: white;
+	border: 4px solid rgba(137, 137, 242, 0.4);
+  	border-radius: 15px;
+  	background: rgba(255, 255, 255, 0.15); /* Slightly increased opacity */
+  	backdrop-filter: blur(12px); /* Increased from 4px to 12px */
+  	-webkit-backdrop-filter: blur(12px); /* for Safari support */
+  	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  	transition: all 0.2s ease;
+  	padding: 15px;
+  	cursor: pointer;
+}
+
+.item-card:hover{
+	  	background: rgba(255, 255, 255, 0.15);
+  		backdrop-filter: blur(10px);
+  		border-color: rgba(93, 93, 252, 0.6);
+  		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  		transform: translateY(-3px) scale(1.0003);
+}
+
+.main-heading {
+  font-size: 36px;
+  color: #ff3366;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ts{
+	color: white;
+}

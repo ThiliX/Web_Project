@@ -1,0 +1,179 @@
+* {
+    padding: 0;
+    margin: 0;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+}
+
+body{
+    background-color: black;
+}
+
+.navbar-nav .nav-link{
+    position: absolute;
+    color: #909090;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    display: flex;
+    list-style: none;
+    font-size: 1.4em;
+}
+
+.navbar-nav .nav-link{
+    padding: 0 0.5em 0.25em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link{
+    color: white;
+}
+
+.navbar-nav .nav-link{
+    content: "";
+    position: absolute;
+    inset: calc(100% -3px) 0 0 0;
+    background: #47cf73;
+    scale: 0.1;
+    transition: 0.3s, translate 0s 0.3s;
+}
+
+.navbar-nav .nav-link:before {
+  scale: 1;
+}
+
+.navbar-nav .nav-link:hover::before {
+  translate: 0;
+  transition: 0.3s;
+}
+
+
+--------------------
+
+
+
+
+
+
+
+
+
+
+
+/* Navbar link styling */
+.navbar-nav .nav-link {
+    position: relative;
+    color: #3F91E7; /* Default text color */
+    transition: color 0.3s ease;
+    padding: 8px 15px;
+}
+.carousel-item .carousel-caption.d-none.d-md-block h5 {
+    background-color: #D818DD;
+}
+
+
+/* Create the underline */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00ffcc, #00ccff, #ff00cc);
+  background-size: 200% 200%;
+  border-radius: 2px;
+  transition: width 0.4s ease, background-position 0.5s ease;
+}
+
+/* Hover effect */
+.navbar-nav .nav-link:hover {
+  color: #00ffcc; /* Text color on hover */
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+  background-position: right center;
+}
+
+
+	
+.navbar {
+  background: linear-gradient(35deg, #1e3c72, #2a5298, #8e44ad, #00bfa5); /* blue → purple → teal */
+  padding: 15px 0;
+}
+
+/* Navigation link styling */
+.navbar .nav-link {
+  color: #ffffff !important;
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #ffd700 !important; /* gold/yellow hover effect for contrast */
+}
+
+/* Search input styling */
+.navbar .form-control {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* Hide unused search button if not needed */
+.navbar .search-btn {
+  display: none;
+}
+--------------
+
+
+
+
+
+/* Navbar background with gradient */
+.navbar {
+  background: linear-gradient(35deg, #1e3c72, #2a5298, #8e44ad, #00bfa5);
+  padding: 15px 0;
+}
+
+/* Base nav link style */
+.navbar-nav .nav-link {
+  position: relative;
+  color: #ffffff;
+  padding: 8px 15px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  overflow: hidden;
+}
+
+/* Hover color */
+.navbar-nav .nav-link:hover {
+  color: #ffd700;
+}
+
+/* Underline setup */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(to right, #00ffcc, #00ccff, #ff00cc);
+  background-size: 200% auto;
+  transition: width 0.4s ease-out, background-position 0.6s ease-in;
+  border-radius: 2px;
+}
+
+/* Animate underline left to right */
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+  background-position: right center;
+}
+
+/* Prevent flicker between items */
+.navbar-nav .nav-item {
+  position: relative;
+}

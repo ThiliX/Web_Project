@@ -1,0 +1,45 @@
+/* Navbar background with gradient */
+.navbar {
+  background: linear-gradient(35deg, #1e3c72, #1e3c72);
+  padding: 15px 0;
+}
+
+/* Base nav link style */
+.navbar-nav .nav-link {
+  position: relative;
+  color: #ffffff;
+  padding: 8px 15px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  overflow: hidden;
+}
+
+/* Hover color */
+.navbar-nav .nav-link:hover {
+  color: #ffd700;
+}
+
+/* Underline setup */
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(to right, white,white);
+  background-size: 200% auto;
+  transition: width 0.2s ease-out, background-position 0.3s ease-in;
+  border-radius: 3px;
+}
+
+/* Animate underline left to right */
+.navbar-nav .nav-link:hover::after {
+  width: 75%;
+  background-position: right center;
+}
+
+/* Prevent flicker between items */
+.navbar-nav .nav-item {
+  position: relative;
+}

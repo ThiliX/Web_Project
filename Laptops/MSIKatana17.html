@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asus TUF Gaming A15</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #f8f9fa;
+      padding: 10px 20px;
+    }
+
+    nav a {
+      font-size: 24px;
+      font-weight: bold;
+      color: #000;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      color: white;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    p.brand {
+      font-size: 18px;
+    }
+
+    p.brand a {
+      color: #00f;
+      text-decoration: none;
+    }
+
+    .product-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .left-column,
+    .right-column {
+      flex: 0 0 48%;
+      max-width: 48%;
+    }
+
+    .left-column {
+      background-color: #0061CC;
+      padding: 20px;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    .main-image-wrapper {
+      text-align: center;
+      overflow: hidden; /* prevent zoom image overflow */
+    }
+
+    #mainImage {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+      display: inline-block;
+      /* prevent layout shift on zoom */
+    }
+
+    #mainImage:hover {
+      transform: scale(2);
+      z-index: 10;
+      position: relative;
+    }
+
+    .thumbnail-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .thumbnail-wrapper img {
+      width: 60px;
+      height: 60px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      object-fit: cover;
+      transition: border-color 0.3s ease;
+    }
+
+    .thumbnail-wrapper img:hover {
+      border-color: #00ff66;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-sizing: border-box;
+    }
+
+    .price-cart {
+      background-color: #001F3F;
+      padding: 20px;
+      border-radius: 10px;
+      color: #00FF66;
+      font-weight: bold;
+    }
+
+    .price-cart .price {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .price-cart .status {
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .price-cart .koko-price {
+      margin-bottom: 20px;
+      font-weight: normal;
+      color: #00FF66;
+    }
+
+    .qty-addcart-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .qty-addcart-wrapper label {
+      font-size: 16px;
+      font-weight: normal;
+      color: #00FF66;
+      margin: 0;
+    }
+
+    .qty-addcart-wrapper input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      border-radius: 4px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .qty-addcart-wrapper button {
+      padding: 10px 20px;
+      background-color: #00FF66;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+      transition: background-color 0.3s ease;
+    }
+
+    .qty-addcart-wrapper button:hover {
+      background-color: #00cc44;
+    }
+
+    h4.installment-title {
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .installment-plans {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .plan-card {
+      background: #001F3F;
+      border: 2px solid #00FFFF;
+      padding: 10px;
+      border-radius: 8px;
+      width: 160px;
+      text-align: center;
+      color: white;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    .plan-card img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .plan-card div b {
+      font-weight: bold;
+    }
+
+    .plan-card div span {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      .left-column,
+      .right-column {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+      .qty-addcart-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .qty-addcart-wrapper button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div style="width: 100%; background-color: #333; overflow: hidden; border-bottom: 2px solid orange;">
+    <div style="display: flex; justify-content: center; align-items: center;">
+        <a href="#home" style="color: white; text-align: center; padding: 14px 20px; text-decoration: none; font-size: 17px; display: block;"
+           onmouseover="this.style.backgroundColor='orange';"
+           onmouseout="this.style.backgroundColor='#333';">Home</a>
+        <a href="#about" style="color: white; text-align: center; padding: 14px 20px; text-decoration: none; font-size: 17px; display: block;"
+           onmouseover="this.style.backgroundColor='orange';"
+           onmouseout="this.style.backgroundColor='#333';">About Us</a>
+        <a href="#gallery" style="color: white; text-align: center; padding: 14px 20px; text-decoration: none; font-size: 17px; display: block;"
+           onmouseover="this.style.backgroundColor='orange';"
+           onmouseout="this.style.backgroundColor='#333';">Gallery</a>
+        <a href="#laptops" style="color: white; text-align: center; padding: 14px 20px; text-decoration: none; font-size: 17px; display: block; background-color: orange; font-weight: bold;"
+           onmouseover="this.style.backgroundColor='darkorange';"
+           onmouseout="this.style.backgroundColor='orange';">Laptops</a>
+    </div>
+	</div>
+
+  <div class="container">
+    <h2>MSI Katana 17 HX B14W - NEW BRANDED LAPTOP</h2>
+    <p class="brand">
+      Brand: <a href="https://www.msi.com/index.php" target="_blank" rel="noopener noreferrer">MSI</a>
+    </p>
+
+    <div class="product-wrapper">
+     
+      <div class="left-column">
+        <div class="main-image-wrapper">
+          <img
+            id="mainImage"
+            src="https://storage-asset.msi.com/global/picture/image/feature/nb/2025_RPL-HX-R/Katana-17-HX-B14W/photo-nb03.png"
+            alt="Main product Image"
+            />
+        </div>
+
+        <div class="thumbnail-wrapper">
+          <img src="https://storage-asset.msi.com/global/picture/image/feature/nb/2025_RPL-HX-R/Katana-17-HX-B14W/photo-nb03.png" onclick="document.getElementById('mainImage').src=this.src" alt="Thumbnail 1" />
+		  <img src="https://storage-asset.msi.com/global/picture/image/feature/nb/2025_RPL-HX-R/Katana-17-HX-B14W/photo-nb02.png" onclick="document.getElementById('mainImage').src=this.src" alt="Thumbnail 1" />
+          <img src="https://storage-asset.msi.com/global/picture/image/feature/nb/2025_RPL-HX-R/Katana-17-HX-B14W/photo-nb01.png" onclick="document.getElementById('mainImage').src=this.src" alt="Thumbnail 2" />
+          <img src="https://storage-asset.msi.com/global/picture/image/feature/nb/2025_RPL-HX-R/Katana-17-HX-B14W/photo-nb05.png" onclick="document.getElementById('mainImage').src=this.src" alt="Thumbnail 3" />
+          <img src="https://storage-asset.msi.com/global/picture/image/feature/nb/2025_RPL-HX-R/Katana-17-HX-B14W/cpu17-img.png" onclick="document.getElementById('mainImage').src=this.src" alt="Thumbnail 4" />
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div class="price-cart">
+          <div class="price">Rs: 760,000.00</div>
+          <div class="status">Status: <span>In stock</span></div>
+          <div class="koko-price">KOKO Price: Rs: 785,000.00</div>
+
+          <div class="qty-addcart-wrapper">
+            <label for="qty">Quantity:</label>
+            <input type="number" id="qty" name="qty" value="1" min="1" />
+            <button type="button">Add to Cart</button>
+          </div>
+        </div>
+
+       
+        <h4 class="installment-title">Installment Plans</h4>
+        <div class="installment-plans">
+          <div class="plan-card">
+            <img src="Images/banktransfer.png" alt="Bank Transfer" />
+            <div><b>Rs 760,000.00</b></div>
+          </div>
+          <div class="plan-card">
+            <img src="Images/visa.png" alt="Visa" />
+            <div><b>Rs. 775,000.00</b></div>
+          </div>
+          <div class="plan-card">
+            <img src="Images/american.png" alt="American Express" />
+            <div><b>Rs. 768,000.00</b></div>
+          </div>
+          <div class="plan-card">
+			  <br>
+            <img src="Images/combank.png" alt="Commercial Bank" />
+            <div><b>Rs.31,700.00 <br> (per month)</b><br><span>2 year plan</span></div>
+          </div>
+          <div class="plan-card">
+			  <br>
+			  <br>
+            <img src="Images/sampath.png" alt="Sampath Bank" />
+		    <div><b><br>Rs. 12,800.00 <br>(per month)<br><span>5 year plan</span></b></div>
+          </div>
+          <div class="plan-card">
+            <img src="Images/BOC.png" alt="Bank of Ceylon" />
+		    <div><b>Rs. 30,960.00 <br> (per month)</b><br><span>2 year plan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+	 <div style="margin-top: 40px; background: white; padding: 20px; border-radius: 8px;background-color:#0061CC">
+			<div style="display: flex; border-bottom: 2px solid #ccc;">
+			<div onclick="showTab('desc')" style="padding: 10px 20px; cursor: pointer; border-bottom: 2px solid orange; font-weight: bold;margin:auto;font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;font-size:30px;" id="descTab">Description</div>
+			<div onclick="showTab('spec')" style="padding: 10px 20px; cursor: pointer;margin:auto;font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;;font-size:30px" id="specTab">Specification</div>
+		</div>
+
+		<div id="descContent" style="padding: 20px;">
+			<ul style="list-style-type: circle; color:white;">
+				<p>Model: MSI Katana</p>
+				<p>Intel Core i9‑14900HX</p>
+				<p>Up to 32 GB DDR5‑5600 MHz</p>
+				<p>Graphics: NVIDIA GeForce RTX 5070 Laptop</p>
+				<p>Storage: 1 TB NVMe PCIe SSD</p>
+				<p>17.3″ IPS-level panel,QHD resolution (2560×1440), high refresh rate 240 Hz</p>
+				<p>Windows 11 64bit Home</p>
+				<p style="color: orange;">06 MONTH HARDWARE WARRANTY</p>
+				<p style="color: orange;">02 YEARS SERVICE WARRANTY</p>
+			</ul>
+		</div>
+
+		<div id="specContent" style="padding: 20px; display: none;">
+				<ul>
+					<li>Weight: 2.70 kg</li>
+					<li>Ports: USB-A, USB-C, HDMI, Audio Jack</li>
+					<li>Color: Quiet Blue</li>
+					<li>Battery: typical 4‑cell (capacity around 50‑90 Wh depending on region)</li>
+					<li>4‑zone RGB backlit keyboard with a Windows Copilot key</li>
+					<li>Connectivity & Ports </li>
+					<li>USB-A: 3× USB 3.2 Gen 2 (10 Gbps)</li>
+					<li>USB-C: 1× USB-C 3.2 Gen 2 with DisplayPort and Power Delivery support</li>
+				</ul>
+		</div>
+	</div>
+	  
+
+
+	<script>
+			function showTab(tab) {
+				document.getElementById('descContent').style.display = tab === 'desc' ? 'block' : 'none';
+				document.getElementById('specContent').style.display = tab === 'spec' ? 'block' : 'none';
+
+				document.getElementById('descTab').style.borderBottom = tab === 'desc' ? '2px solid orange' : 'none';
+				document.getElementById('specTab').style.borderBottom = tab === 'spec' ? '2px solid orange' : 'none';
+			}
+		</script>
+	  
+<div>
+			<h3 style="color: white; margin-top: 50px;background-color:#C4C4C4;color:black;padding-top:10px;padding-bottom:10px;text-align:center">Related Products</h3>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+    
+	<a href="AsusVivoBook.html.html" style="text-decoration: none;">
+	<div style="width: 200px; background: white; padding: 10px; border-radius: 8px;cursor:pointer;">
+			  <img src="https://dlcdnwebimgs.asus.com/gain/8240ec93-d4ed-4fdd-8915-8e6d49d8b288/w800" style="width: 100%; border-radius: 5px;">
+				<br><p style="margin: 10px 0 5px;color:black;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ASUS VivoBook</p>
+		<b style="color: green;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Rs. 170,000.00</b>
+	  </div>
+	  </a>
+	  
+	  <a href="AsusRogZypharus.html" style="text-decoration: none;">
+			<div style="width: 200px; background: white; padding: 10px; border-radius: 8px;cursor:pointer;">
+			  <img src="https://dlcdnwebimgs.asus.com/gain/BA146EC2-FF9D-4A8E-A91A-C9F864DE6BBB/w185/fwebp" style="width: 100%; border-radius: 5px;">
+				<p style="margin: 10px 0 5px;color:black;">ASUS ROG Zephyrus</p>
+				<b style="color: green;">Rs. 540,000.00</b>
+			</div>
+	  </a>
+	  
+	  <a href="lenovo.html" style="text-decoration: none;">
+			<div style="width: 200px; background: white; padding: 10px; border-radius: 8px;cursor:pointer;">
+			  <img src="https://p2-ofp.static.pub//fes/cms/2025/03/11/e9888ha54jml5ppulho4em8pz4ed3h667157.png" style="width: 100%; border-radius: 5px;">
+				<p style="margin: 10px 0 5px;color:black;">LENOVO Legion 5</p>
+				<b style="color: green;">Rs. 460,000.00</b>
+				
+			</div>
+	  </a>
+			
+	  <a href="ASUSTuf.html" style="text-decoration: none;">	
+			<div style="width: 200px; background: white; padding: 10px; border-radius: 8px;cursor:pointer;">
+			  <img src="https://dlcdnwebimgs.asus.com/gain/5a5d2841-f890-4979-837c-fe4ebd7c0f11/w185/fwebp" style="width: 100%; border-radius: 5px;">
+				<p style="margin: 10px 0 5px;color:black;">ASUS TUF GAMING</p>
+				<b style="color: green;">Rs. 360,000.00</b>
+			</div>
+	    </a>
+	    <a href="MSIKatana15.html" style="text-decoration: none;">
+			<div style="width: 200px; background: white; padding: 10px; border-radius: 8px;cursor:pointer;">
+			  <img src="https://storage-asset.msi.com/global/picture/product/product_17453875563e17f33fdf5d6848a9796baf44abb506.png" style="width: 100%; border-radius: 5px;">
+				<br><br><br><p style="margin: 10px 0 5px;color:black;">MSI Katana 15 HX B14W</p>
+				<b style="color: green;">Rs. 550,000.00</b>
+			</div>
+	  </a>
+
+  </div>
+  </div>
+	  <br>
+	  <footer style="background-color:#0061CC;padding:10px">© 2025 NSBM LAPMART . All rights reserved</footer>
+</body>
+</html>
